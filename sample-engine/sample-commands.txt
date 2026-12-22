@@ -1,0 +1,45 @@
+# Sample commands for the reference engine. Build it first with: mvn package
+# Run the commands from this folder. Tables live in data/, the engine's log in logs/.
+
+# Project 1: store, copy, select
+# CREATE TABLE writes the schema to the catalog. COPY converts the CSV file into the
+# engine's binary format, split into partitions with min/max statistics per column.
+# SELECT scans the table; with a WHERE clause, it prunes partitions using those statistics.
+./engine -c "create table trips(city string, distance long, price double)"
+./engine -c "copy trips from 'src/test/resources/trips.csv'"
+./engine -c "select * from trips"
+
+# Project 2: deletes and light-weight transactions
+# DELETE rewrites only the partitions that can contain matching rows (copy-on-write) and
+# commits a new table version. Every statement is its own transaction.
+./engine -c "delete from trips where city='Roskilde'"
+./engine -c "select * from trips"
+
+# Project 3: joins and plan rearrangement
+# Four tables joined on unqualified, prefixed column names. The engine collects the number of
+# distinct values per column during COPY and uses it to estimate intermediate result sizes.
+./engine -c "create table customers(c_custkey long, c_name string, c_city string)"
+./engine -c "create table products(p_prodkey long, p_name string, p_price double)"
+./engine -c "create table orders(o_orderkey long, o_custkey long, o_prodkey long, o_quantity long)"
+./engine -c "create table cities(ct_city string, ct_country string, ct_population long)"
+./engine -c "copy customers from 'src/test/resources/customers.csv'"
+./engine -c "copy products from 'src/test/resources/products.csv'"
+./engine -c "copy orders from 'src/test/resources/orders.csv'"
+./engine -c "copy cities from 'src/test/resources/cities.csv'"
+# -j syntax joins in FROM-list order: orders, customers, products, cities.
+./engine -j syntax -c "select * from orders, customers, products, cities where o_custkey = c_custkey and o_prodkey = p_prodkey and c_city = ct_city"
+# -j optimized (the default) lets the optimizer choose the order. Both return the same rows,
+# possibly in a different order. The log (stderr) shows the chosen order and the estimated rows.
+./engine -j optimized -c "select * from orders, customers, products, cities where o_custkey = c_custkey and o_prodkey = p_prodkey and c_city = ct_city"
+
+# Dogfooding: the engine analyzes its own log
+# Every command above wrote CSV lines to logs/engine.log, the one format the engine's own COPY
+# reads. Load the log into a table and filter it, e.g., all lines of one component.
+./engine -c "create table logs(timestamp string, sessionId string, statementNumber long, threadId long, logLevel string, className string, logMessage string)"
+./engine -c "copy logs from 'logs/engine.log'"
+./engine -c "select * from logs where className='Executor'"
+./engine -c "select * from logs where className='Planner'"
+# The log rotates at 10 MB into logs/engine-1.log, logs/engine-2.log, and so on. A further COPY
+# appends a rotated file to the same table, and DELETE retires old lines, as in Project 2:
+#   ./engine -c "copy logs from 'logs/engine-1.log'"
+#   ./engine -c "delete from logs where timestamp < '2026-12-01'"

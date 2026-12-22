@@ -1,0 +1,136 @@
+
+<!-- COPY AND PASTE INTO LEARNIT -->
+
+<h3>Welcome to How to Build Data Systems!</h3>
+<p style="color: #993399; font-weight: bold;">Announcement: starting
+  September 3, lectures will be in room 2A54. Exercises stay in room 3A18.</p>
+<h6 style="margin-top: 1.5rem;">Course Goal</h6>
+<p>You will learn how data systems work by building one: an analytical database
+  engine from scratch in Java.</p>
+<p>The engine grows over 12 weeks in three project parts:</p>
+<ol>
+  <li><strong>Store, copy, select.</strong> A binary storage format with
+    partitions and min/max statistics, CSV loading, and filtered scans.</li>
+  <li><strong>Deletes and light-weight transactions.</strong> Copy-on-write over
+    immutable partitions, a versioned catalog, and two writers racing to commit.
+  </li>
+  <li><strong>Joins and plan rearrangement.</strong> Multi-table hash joins,
+    cardinality estimation from statistics, and an optimizer that chooses the
+    join order.</li>
+</ol>
+<p>Each part ends with a report that benchmarks your engine on your own datasets
+  and reflects on the design behind it. AI-assisted coding is allowed, but you
+  "own" every line you merge and must be able to explain it.</p>
+<h6 style="margin-top: 1.5rem;">Schedule</h6>
+<ul>
+  <li><strong>Lectures:</strong> Thursdays from <strong>8:00 to 10:00</strong>
+    in room <strong>2A54</strong>. Each week covers one topic in the development
+    of the system, with presentations and discussions by both lecturers and
+    students; be prepared to talk about the week's reading and the status of
+    your project.</li>
+  <li><strong>Exercises:</strong> Thursdays from <strong>10:00 to
+      12:00</strong>, right after the lecture in room <strong>3A18</strong>.
+    The sessions are self-guided: you work through the week's exercise sheet and
+    build the next piece of your engine at your own pace, with help available
+    when you need it.</li>
+</ul>
+<h6 style="margin-top: 1.5rem;">Reading Material</h6>
+<ul>
+  <li>There is no single textbook. Each week has one primary reading, a paper or
+    a piece of industry writing, listed with that week's lecture and published
+    here.</li>
+</ul>
+<h6 style="margin-top: 1.5rem;">Software</h6>
+<ul>
+  <li>You will use Java (latest LTS) and Maven to build your engine, JUnit for
+    testing, and GitHub Actions for CI, all set up in the first week's exercise
+    session. We will also use DuckDB as a reference: every command your engine
+    supports must run unchanged in DuckDB.</li>
+</ul>
+<h6 style="margin-top: 1.5rem;">Course Outline</h6>
+<table style="border-collapse: collapse; width: 80%; font-size: 0.875rem; line-height: 1.35;">
+  <thead>
+    <tr>
+      <th style="padding: 2px 10px; border-bottom: 2px solid #333; text-align: left; white-space: nowrap;">Date</th>
+      <th style="padding: 2px 10px; border-bottom: 2px solid #333; text-align: left;">Lecture &amp; Exercise Topics</th>
+      <th style="padding: 2px 10px; border-bottom: 2px solid #333; text-align: left;">Project</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Aug 27</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">What we'll build, how we'll work</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">P1 release</td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Sep 3</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">Storing data: partitions, statistics, catalog</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"></td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Sep 10</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">From text to tree: parsing SQL</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"></td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Sep 17</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">From tree to rows: executing queries</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"></td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Sep 24</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; color: #993399; font-style: italic;">No class and exercise</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"></td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Oct 1</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">Dogfooding: logging and production testing</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"></td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Oct 8</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">Benchmarking: design, run, measure, report</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"></td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Oct 15</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; color: #993399; font-style: italic;">No class and exercise, Fall holiday</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"></td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Oct 22</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">Light-weight transactions I: copy-on-write</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"><strong>P1 hand in</strong>, P2 release</td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Oct 29</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">Light-weight transactions II: conflict resolution</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"></td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Nov 5</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">Testing data systems: concurrency and parallelism</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"></td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Nov 12</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">Joins: algorithms and multi-way plans</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"><strong>P2 hand in</strong>, P3 release</td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Nov 19</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">The optimizer: cardinality estimation, join ordering</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"></td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Nov 26</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;">What we skipped, where engines go</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"></td>
+    </tr>
+    <tr>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; font-weight: bold; white-space: nowrap;">Dec 3</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd; color: #993399; font-style: italic;">No class and exercise</td>
+      <td style="padding: 2px 10px; border-bottom: 1px solid #ddd;"><strong>P3 hand in</strong></td>
+    </tr>
+  </tbody>
+</table>
